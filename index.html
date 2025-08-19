@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="icon"
+      href="resources/favicon.ico"
+      type="image/x-icon"
+      sizes="96x96"
+    />
+
+    <title>Flip the coin | devChallenges.io</title>
+
+    <!--You are welcome to delete these styles or modify them in your own stylesheet -->
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        background-color: #404a65;
+        font-family: "Gill Sans", sans-serif;
+      }
+
+      body {
+        height: 95vh;
+      }
+
+      .author-info {
+        font-size: 14px;
+        text-align: center;
+        margin-top: 16px;
+        color: rgb(55, 65, 81);
+        color: gray;
+        padding: 5px 0px;
+      }
+
+      .author-info a {
+        text-decoration: none;
+        color: white;
+        font-style: italic;
+      }
+      .all-block {
+        color: white;
+      }
+      .all-block .text {
+        font-size: 42px;
+        font-weight: bolder;
+      }
+      .all-block .coin-text {
+        font-size: 25px;
+      }
+
+      .all-block .my-coin-part {
+        display: flex;
+        gap: 25px;
+        flex-direction: column;
+        align-items: center;
+      }
+      img {
+        height: 200px;
+        width: 200px;
+      }
+      h2 {
+        padding: 20px 0px;
+      }
+      button {
+        padding: 5px 20px;
+        background-color: #206fb1;
+        width: 150px;
+        height: 50px;
+        border: none;
+        border-radius: 4px;
+        font-size: 20px;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 
+
+    Flip a Coin Game
+    Press the coin or the button to flip the coin
+    Head
+    Tail
+    Random
+  
+    -->
+
+    <div class="author-info">
+      Coded by <a href="#">KONE SIE MINANYAHA SEKOU</a> | Challenge by
+      <a href="https://www.devchallenges.io?ref=challenge" target="_blank"
+        >devChallenges.io</a
+      >.
+
+      <div class="all-block">
+        <h1 class="text">Flip the coin</h1>
+        <h2 class="infornation">
+          Press the coin or the button to flip the coins
+        </h2>
+        <div class="my-coin-part">
+          <div class="coin">
+            <img
+              id="imageId"
+              src="./images/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L3YxMTYxLWItMDQ0LnBuZw-removebg-preview.png"
+              alt=""
+            />
+          </div>
+          <div class="coin-text" id="coin-text">heads</div>
+          <button onclick="view()">RANDOM</button>
+          <div></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const value = document.getElementById("value");
+      const coin_text = document.getElementById("coin-text");
+      const imageId = document.getElementById("imageId");
+      function getRandomInt(max) {
+        return Math.floor(Math.random() * max);
+      }
+
+      function view() {
+        let result = getRandomInt(2);
+        console.log(result);
+        result == 1
+          ? (coin_text.textContent = "heads")
+          : (coin_text.textContent = "Tails");
+
+        result == 1
+          ? (imageId.src =
+              "./images/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L3YxMTYxLWItMDQ0LnBuZw-removebg-preview.png")
+          : (imageId.src = "./images/images.jpg");
+      }
+    </script>
+  </body>
+</html>
